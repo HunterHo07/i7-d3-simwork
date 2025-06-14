@@ -1,0 +1,585 @@
+/* Roadmap Page Styles */
+
+.roadmapPage {
+  min-height: 100vh;
+  background: var(--primary-bg);
+  position: relative;
+}
+
+.container {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.sectionHeader {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.sectionHeader h2 {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 1.5rem;
+  font-weight: 900;
+}
+
+.sectionHeader p {
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  color: var(--muted-text);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Hero Section */
+.heroSection {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.heroBackground {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--z-background);
+}
+
+.heroContent {
+  position: relative;
+  z-index: var(--z-content);
+  text-align: center;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.heroContent h1 {
+  font-size: clamp(3rem, 8vw, 6rem);
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 2rem;
+  font-weight: 900;
+}
+
+.heroContent p {
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  color: var(--muted-text);
+  line-height: 1.6;
+  margin-bottom: 3rem;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.heroStats {
+  display: flex;
+  justify-content: center;
+  gap: 4rem;
+  margin-top: 3rem;
+}
+
+.heroStat {
+  text-align: center;
+}
+
+.heroStat span {
+  display: block;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 900;
+  background: var(--gradient-secondary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5rem;
+}
+
+.heroStat label {
+  color: var(--secondary-text);
+  font-size: clamp(0.875rem, 1.5vw, 1.125rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Timeline Section */
+.timelineSection {
+  padding: var(--section-padding) 0;
+  background: linear-gradient(
+    135deg,
+    var(--primary-bg) 0%,
+    var(--secondary-bg) 50%,
+    var(--primary-bg) 100%
+  );
+  position: relative;
+}
+
+.timelineSection::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 20%, rgba(0, 212, 255, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(179, 0, 255, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  position: relative;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 2rem;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--gradient-primary);
+  border-radius: 2px;
+  z-index: 1;
+}
+
+.phaseCard {
+  background: rgba(26, 26, 46, 0.8);
+  border: var(--border-width) solid var(--accent-bg);
+  border-radius: var(--element-radius);
+  padding: 2rem;
+  margin-left: 4rem;
+  backdrop-filter: blur(10px);
+  transition: var(--transition-normal);
+  cursor: pointer;
+  position: relative;
+}
+
+.phaseCard::before {
+  content: '';
+  position: absolute;
+  left: -3rem;
+  top: 2rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: var(--phase-color, var(--neon-blue));
+  border-radius: 50%;
+  border: 4px solid var(--primary-bg);
+  z-index: 2;
+  box-shadow: 0 0 20px var(--phase-color, var(--neon-blue));
+}
+
+.phaseCard:hover {
+  transform: translateX(10px);
+  border-color: var(--phase-color, var(--neon-blue));
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.phaseCard.selected {
+  border-color: var(--phase-color, var(--neon-blue));
+  box-shadow: 0 0 30px var(--phase-color, var(--neon-blue));
+}
+
+.phaseHeader {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.phaseNumber {
+  width: 3rem;
+  height: 3rem;
+  background: var(--phase-color, var(--neon-blue));
+  color: var(--primary-bg);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  font-weight: 900;
+  flex-shrink: 0;
+  box-shadow: 0 0 20px var(--phase-color, var(--neon-blue));
+}
+
+.phaseInfo {
+  flex: 1;
+}
+
+.phaseLabel {
+  color: var(--phase-color, var(--neon-blue));
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+}
+
+.phaseInfo h3 {
+  color: var(--secondary-text);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem 0;
+}
+
+.phaseTimeline {
+  color: var(--muted-text);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.phaseStatus {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.statusIcon {
+  font-size: 2rem;
+}
+
+.statusLabel {
+  color: var(--muted-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.phaseDescription {
+  color: var(--muted-text);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+.phaseDetails {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.detailsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.detailSection h4 {
+  color: var(--phase-color, var(--neon-blue));
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.detailSection ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.detailSection li {
+  color: var(--secondary-text);
+  font-size: 0.9375rem;
+  margin-bottom: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.phaseMetrics {
+  display: flex;
+  gap: 2rem;
+  padding: 1.5rem;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  border: 1px solid var(--phase-color, var(--neon-blue));
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.metricLabel {
+  color: var(--muted-text);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.metricValue {
+  color: var(--phase-color, var(--neon-blue));
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* Current Focus Section */
+.currentFocusSection {
+  padding: var(--section-padding) 0;
+  background: var(--primary-bg);
+}
+
+.focusGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.focusCard {
+  background: rgba(26, 26, 46, 0.8);
+  border: var(--border-width) solid var(--neon-green);
+  border-radius: var(--element-radius);
+  padding: 2rem;
+  backdrop-filter: blur(10px);
+  transition: var(--transition-normal);
+  text-align: center;
+}
+
+.focusCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0, 255, 136, 0.2);
+}
+
+.focusIcon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  filter: drop-shadow(0 0 20px var(--neon-green));
+}
+
+.focusCard h4 {
+  color: var(--neon-green);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.focusCard p {
+  color: var(--muted-text);
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: 1.5rem;
+}
+
+.progress {
+  margin-bottom: 1.5rem;
+}
+
+.progressBar {
+  height: 8px;
+  background: var(--gradient-secondary);
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+  transition: var(--transition-normal);
+}
+
+.progress span {
+  color: var(--neon-green);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* CTA Section */
+.ctaSection {
+  padding: var(--section-padding) 0;
+  background: var(--gradient-primary);
+  text-align: center;
+}
+
+.ctaContent h2 {
+  color: var(--primary-bg);
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 900;
+  margin-bottom: 1.5rem;
+}
+
+.ctaContent p {
+  color: var(--primary-bg);
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  line-height: 1.6;
+  margin-bottom: 2.5rem;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  opacity: 0.9;
+}
+
+.ctaButtons {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.backButton {
+  position: fixed;
+  top: 2rem;
+  left: 2rem;
+  z-index: var(--z-ui);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .timeline::before {
+    left: 1rem;
+  }
+  
+  .phaseCard {
+    margin-left: 2rem;
+  }
+  
+  .phaseCard::before {
+    left: -1.75rem;
+  }
+  
+  .detailsGrid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .phaseMetrics {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1rem;
+  }
+  
+  .heroStats {
+    flex-direction: column;
+    gap: 2rem;
+  }
+  
+  .timeline::before {
+    display: none;
+  }
+  
+  .phaseCard {
+    margin-left: 0;
+  }
+  
+  .phaseCard::before {
+    display: none;
+  }
+  
+  .phaseHeader {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+  
+  .phaseStatus {
+    flex-direction: row;
+    gap: 1rem;
+  }
+  
+  .focusGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .ctaButtons {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .ctaButtons button {
+    width: 100%;
+    max-width: 300px;
+  }
+  
+  .backButton {
+    position: static;
+    margin: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .heroContent {
+    padding: 0 1rem;
+  }
+  
+  .phaseCard {
+    padding: 1.5rem;
+  }
+  
+  .phaseNumber {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1rem;
+  }
+  
+  .phaseInfo h3 {
+    font-size: 1.25rem;
+  }
+  
+  .focusCard {
+    padding: 1.5rem;
+  }
+  
+  .focusIcon {
+    font-size: 2.5rem;
+  }
+  
+  .sectionHeader {
+    margin-bottom: 2rem;
+  }
+}
+
+/* Animation enhancements */
+.phaseCard,
+.focusCard {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.phaseNumber,
+.focusIcon {
+  will-change: transform;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .phaseCard,
+  .focusCard {
+    transition: none;
+  }
+  
+  .phaseCard:hover,
+  .focusCard:hover {
+    transform: none;
+  }
+  
+  .phaseDetails {
+    animation: none;
+  }
+}

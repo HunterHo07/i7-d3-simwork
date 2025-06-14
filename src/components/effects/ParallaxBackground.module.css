@@ -1,0 +1,205 @@
+/* Parallax Background Component Styles */
+
+.parallaxContainer {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+.parallaxLayer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 120%; /* Extra height for parallax movement */
+  pointer-events: none;
+}
+
+.layerContent {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.contentLayer {
+  position: relative;
+  z-index: 100;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Layer-specific backgrounds */
+.layer-1 {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 212, 255, 0.1) 0%,
+    transparent 70%
+  );
+}
+
+.layer-2 {
+  background: linear-gradient(
+    45deg,
+    rgba(179, 0, 255, 0.05) 0%,
+    rgba(0, 212, 255, 0.05) 50%,
+    rgba(0, 255, 136, 0.05) 100%
+  );
+}
+
+.layer-3 {
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(255, 0, 128, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 102, 0, 0.1) 0%, transparent 50%);
+}
+
+.layer-4 {
+  background: 
+    linear-gradient(135deg, transparent 0%, rgba(0, 212, 255, 0.05) 50%, transparent 100%),
+    linear-gradient(-45deg, transparent 0%, rgba(179, 0, 255, 0.05) 50%, transparent 100%);
+}
+
+.layer-5 {
+  background: 
+    radial-gradient(ellipse at top, rgba(26, 26, 46, 0.8) 0%, transparent 70%),
+    radial-gradient(ellipse at bottom, rgba(10, 10, 15, 0.9) 0%, transparent 70%);
+}
+
+/* Animated particles for depth */
+.layer-1::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(2px 2px at 20px 30px, rgba(0, 212, 255, 0.3), transparent),
+    radial-gradient(2px 2px at 40px 70px, rgba(179, 0, 255, 0.3), transparent),
+    radial-gradient(1px 1px at 90px 40px, rgba(0, 255, 136, 0.3), transparent),
+    radial-gradient(1px 1px at 130px 80px, rgba(255, 0, 128, 0.3), transparent);
+  background-repeat: repeat;
+  background-size: 150px 100px;
+  animation: floatParticles 20s linear infinite;
+}
+
+.layer-2::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(1px 1px at 25px 25px, rgba(0, 212, 255, 0.2), transparent),
+    radial-gradient(1px 1px at 75px 75px, rgba(255, 102, 0, 0.2), transparent);
+  background-repeat: repeat;
+  background-size: 100px 100px;
+  animation: floatParticles 15s linear infinite reverse;
+}
+
+.layer-3::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(3px 3px at 30px 60px, rgba(179, 0, 255, 0.1), transparent),
+    radial-gradient(2px 2px at 80px 20px, rgba(0, 255, 136, 0.1), transparent);
+  background-repeat: repeat;
+  background-size: 120px 120px;
+  animation: floatParticles 25s linear infinite;
+}
+
+/* Keyframe animations */
+@keyframes floatParticles {
+  0% {
+    transform: translateY(0) translateX(0);
+  }
+  25% {
+    transform: translateY(-10px) translateX(5px);
+  }
+  50% {
+    transform: translateY(-20px) translateX(-5px);
+  }
+  75% {
+    transform: translateY(-10px) translateX(10px);
+  }
+  100% {
+    transform: translateY(0) translateX(0);
+  }
+}
+
+/* Grid pattern overlay */
+.layer-4::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: gridMove 30s linear infinite;
+}
+
+@keyframes gridMove {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(50px, 50px);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .parallaxLayer {
+    height: 110%; /* Reduced parallax movement on mobile */
+  }
+  
+  .layer-1::before,
+  .layer-2::before,
+  .layer-3::before {
+    background-size: 100px 80px;
+  }
+  
+  .layer-4::after {
+    background-size: 30px 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .parallaxLayer {
+    height: 105%; /* Minimal parallax on small screens */
+  }
+  
+  .layer-1::before,
+  .layer-2::before,
+  .layer-3::before {
+    background-size: 80px 60px;
+  }
+  
+  .layer-4::after {
+    background-size: 20px 20px;
+  }
+}
+
+/* Performance optimizations */
+.parallaxLayer {
+  will-change: transform;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+.layerContent {
+  will-change: transform;
+  backface-visibility: hidden;
+}

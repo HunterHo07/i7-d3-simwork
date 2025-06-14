@@ -1,0 +1,443 @@
+/* Progress Dashboard Styles */
+
+.dashboardModal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--z-modal);
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.dashboardContent {
+  background: rgba(26, 26, 46, 0.95);
+  border: var(--border-width) solid var(--neon-blue);
+  border-radius: var(--element-radius);
+  width: 90%;
+  max-width: 800px;
+  max-height: 90vh;
+  overflow: hidden;
+  box-shadow: 0 0 50px rgba(0, 212, 255, 0.3);
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  border-bottom: var(--border-width) solid var(--accent-bg);
+}
+
+.header h2 {
+  color: var(--neon-blue);
+  font-size: 1.5rem;
+  margin: 0;
+  font-weight: 700;
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  color: var(--muted-text);
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 4px;
+  transition: var(--transition-fast);
+}
+
+.closeButton:hover {
+  color: var(--primary-text);
+  background: rgba(233, 69, 96, 0.1);
+}
+
+.tabs {
+  display: flex;
+  border-bottom: var(--border-width) solid var(--accent-bg);
+}
+
+.tab {
+  flex: 1;
+  background: none;
+  border: none;
+  color: var(--muted-text);
+  padding: 1rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  border-bottom: 2px solid transparent;
+}
+
+.tab:hover {
+  color: var(--secondary-text);
+  background: rgba(0, 212, 255, 0.05);
+}
+
+.tab.active {
+  color: var(--neon-blue);
+  border-bottom-color: var(--neon-blue);
+  background: rgba(0, 212, 255, 0.1);
+}
+
+.tabContent {
+  padding: 2rem;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+/* Overview Tab */
+.overview {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+}
+
+.statCard {
+  background: rgba(0, 212, 255, 0.05);
+  border: var(--border-width) solid rgba(0, 212, 255, 0.2);
+  border-radius: var(--element-radius);
+  padding: 1.5rem;
+  text-align: center;
+  transition: var(--transition-normal);
+}
+
+.statCard:hover {
+  border-color: var(--neon-blue);
+  box-shadow: 0 5px 20px rgba(0, 212, 255, 0.2);
+}
+
+.statIcon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.statInfo h3 {
+  color: var(--neon-blue);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 0.25rem 0;
+}
+
+.statInfo p {
+  color: var(--muted-text);
+  font-size: 0.875rem;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.skillLevel {
+  text-align: center;
+  background: rgba(26, 26, 46, 0.5);
+  border-radius: var(--element-radius);
+  padding: 2rem;
+}
+
+.skillLevel h3 {
+  color: var(--secondary-text);
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.levelBadge {
+  font-size: 2rem;
+  font-weight: 900;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.levelProgress {
+  width: 100%;
+  height: 8px;
+  background: var(--accent-bg);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.levelBar {
+  height: 100%;
+  border-radius: 4px;
+  transition: var(--transition-normal);
+}
+
+.skillLevel p {
+  color: var(--muted-text);
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+/* Achievements Tab */
+.achievements {
+  min-height: 300px;
+}
+
+.achievementGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.achievementCard {
+  background: rgba(0, 255, 136, 0.05);
+  border: var(--border-width) solid rgba(0, 255, 136, 0.2);
+  border-radius: var(--element-radius);
+  padding: 1.5rem;
+  text-align: center;
+  transition: var(--transition-normal);
+}
+
+.achievementCard:hover {
+  border-color: var(--neon-green);
+  box-shadow: 0 5px 20px rgba(0, 255, 136, 0.2);
+}
+
+.achievementCard .achievementIcon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.achievementCard h4 {
+  color: var(--neon-green);
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem 0;
+}
+
+.achievementCard p {
+  color: var(--muted-text);
+  font-size: 0.875rem;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Quest History Tab */
+.questHistory {
+  min-height: 300px;
+}
+
+.questList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.questHistoryItem {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(26, 26, 46, 0.5);
+  border: var(--border-width) solid var(--accent-bg);
+  border-radius: var(--element-radius);
+  padding: 1rem;
+  transition: var(--transition-fast);
+}
+
+.questHistoryItem:hover {
+  border-color: var(--neon-purple);
+  background: rgba(179, 0, 255, 0.05);
+}
+
+.questHistoryItem .questIcon {
+  font-size: 1.5rem;
+  color: var(--neon-purple);
+}
+
+.questDetails {
+  flex: 1;
+}
+
+.questDetails h4 {
+  color: var(--secondary-text);
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 0.25rem 0;
+}
+
+.questDetails p {
+  color: var(--muted-text);
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+.questStats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  text-align: right;
+}
+
+.score {
+  color: var(--neon-blue);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.xp {
+  color: var(--neon-green);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* Export Tab */
+.exportTab {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  min-height: 300px;
+}
+
+.exportInfo h3 {
+  color: var(--neon-blue);
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.exportInfo p {
+  color: var(--secondary-text);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.exportStats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background: rgba(26, 26, 46, 0.5);
+  padding: 1.5rem;
+  border-radius: var(--element-radius);
+  border: var(--border-width) solid var(--accent-bg);
+}
+
+.exportStat {
+  color: var(--secondary-text);
+  font-size: 0.9375rem;
+}
+
+.exportStat strong {
+  color: var(--neon-blue);
+}
+
+.exportActions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: auto;
+}
+
+/* Empty State */
+.emptyState {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  color: var(--muted-text);
+  font-size: 1.125rem;
+  text-align: center;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .dashboardContent {
+    width: 95%;
+    max-height: 95vh;
+  }
+  
+  .header {
+    padding: 1rem;
+  }
+  
+  .header h2 {
+    font-size: 1.25rem;
+  }
+  
+  .tabContent {
+    padding: 1rem;
+  }
+  
+  .statsGrid {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 0.75rem;
+  }
+  
+  .statCard {
+    padding: 1rem;
+  }
+  
+  .achievementGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .questHistoryItem {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.75rem;
+  }
+  
+  .questStats {
+    flex-direction: row;
+    justify-content: center;
+    gap: 1rem;
+  }
+  
+  .exportActions {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .exportActions button {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tabs {
+    flex-wrap: wrap;
+  }
+  
+  .tab {
+    flex: 1 1 50%;
+    font-size: 0.875rem;
+    padding: 0.75rem 0.5rem;
+  }
+  
+  .statsGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .skillLevel {
+    padding: 1.5rem;
+  }
+}

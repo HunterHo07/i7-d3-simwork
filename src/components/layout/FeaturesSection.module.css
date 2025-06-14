@@ -1,0 +1,356 @@
+/* Features Section Styles */
+
+.featuresSection {
+  padding: var(--section-padding) 0;
+  background: linear-gradient(
+    135deg,
+    var(--primary-bg) 0%,
+    var(--secondary-bg) 50%,
+    var(--primary-bg) 100%
+  );
+  position: relative;
+  overflow: hidden;
+}
+
+.featuresSection::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 20%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(179, 0, 255, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.container {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative;
+  z-index: var(--z-content);
+}
+
+.sectionHeader {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.sectionTitle {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 1.5rem;
+  font-weight: 900;
+}
+
+.sectionSubtitle {
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  color: var(--muted-text);
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.featuresGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+  margin-bottom: 4rem;
+}
+
+.featureCard {
+  background: rgba(26, 26, 46, 0.8);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--element-radius);
+  padding: 2rem;
+  backdrop-filter: blur(10px);
+  transition: var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.featureCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    transparent 0%,
+    var(--feature-color, var(--neon-blue)) 1%,
+    transparent 2%
+  );
+  opacity: 0;
+  transition: var(--transition-normal);
+}
+
+.featureCard:hover {
+  transform: translateY(-5px);
+  border-color: var(--feature-color, var(--neon-blue));
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.featureCard:hover::before {
+  opacity: 0.1;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.featureIcon {
+  font-size: 3rem;
+  filter: drop-shadow(0 0 20px var(--feature-color, var(--neon-blue)));
+  animation: iconFloat 3s ease-in-out infinite;
+}
+
+@keyframes iconFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.featureTitle {
+  color: var(--secondary-text);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.featureDescription {
+  color: var(--muted-text);
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.benefitsList {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem 0;
+}
+
+.benefit {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--secondary-text);
+  font-size: 0.9375rem;
+  margin-bottom: 0.75rem;
+  padding: 0.5rem 0;
+}
+
+.benefitIcon {
+  color: var(--feature-color, var(--neon-blue));
+  font-weight: 700;
+  font-size: 1rem;
+  text-shadow: 0 0 10px currentColor;
+}
+
+.cardFooter {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 1.5rem;
+  text-align: center;
+}
+
+.learnMoreBtn {
+  border-color: var(--feature-color, var(--neon-blue)) !important;
+  color: var(--feature-color, var(--neon-blue)) !important;
+}
+
+.learnMoreBtn:hover {
+  background: var(--feature-color, var(--neon-blue)) !important;
+  color: var(--primary-bg) !important;
+}
+
+.sectionCTA {
+  text-align: center;
+  padding: 3rem 2rem;
+  background: rgba(26, 26, 46, 0.5);
+  border-radius: var(--element-radius);
+  border: var(--border-width) solid var(--neon-blue);
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.2);
+}
+
+.sectionCTA h3 {
+  color: var(--neon-blue);
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.sectionCTA p {
+  color: var(--muted-text);
+  font-size: 1.125rem;
+  margin-bottom: 2rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ctaButtons {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .featuresGrid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  
+  .featureCard {
+    padding: 1.5rem;
+  }
+  
+  .sectionCTA {
+    padding: 2rem 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1rem;
+  }
+  
+  .sectionHeader {
+    margin-bottom: 3rem;
+  }
+  
+  .featuresGrid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  
+  .featureCard {
+    padding: 1.5rem;
+  }
+  
+  .cardHeader {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.75rem;
+  }
+  
+  .featureIcon {
+    font-size: 2.5rem;
+  }
+  
+  .featureTitle {
+    font-size: 1.25rem;
+  }
+  
+  .ctaButtons {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .ctaButtons button {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .featuresSection {
+    padding: 3rem 0;
+  }
+  
+  .sectionHeader {
+    margin-bottom: 2rem;
+  }
+  
+  .sectionTitle {
+    font-size: 2rem;
+  }
+  
+  .sectionSubtitle {
+    font-size: 1rem;
+  }
+  
+  .featuresGrid {
+    margin-bottom: 2rem;
+  }
+  
+  .featureCard {
+    padding: 1rem;
+  }
+  
+  .featureIcon {
+    font-size: 2rem;
+  }
+  
+  .featureTitle {
+    font-size: 1.125rem;
+  }
+  
+  .featureDescription {
+    font-size: 0.9375rem;
+  }
+  
+  .benefit {
+    font-size: 0.875rem;
+  }
+  
+  .sectionCTA {
+    padding: 1.5rem 1rem;
+  }
+  
+  .sectionCTA h3 {
+    font-size: 1.5rem;
+  }
+  
+  .sectionCTA p {
+    font-size: 1rem;
+  }
+}
+
+/* Animation enhancements */
+.featureCard {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.featureIcon {
+  will-change: transform;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .featureCard {
+    border-color: var(--secondary-text);
+  }
+  
+  .featureTitle,
+  .benefit {
+    color: var(--secondary-text);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .featureCard {
+    transition: none;
+  }
+  
+  .featureIcon {
+    animation: none;
+  }
+  
+  .featureCard:hover {
+    transform: none;
+  }
+}

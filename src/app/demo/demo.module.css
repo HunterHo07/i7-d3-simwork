@@ -1,0 +1,615 @@
+/* Demo Page Styles */
+
+.demoPage {
+  min-height: 100vh;
+  background: var(--primary-bg);
+  display: flex;
+  flex-direction: column;
+}
+
+.demoHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: rgba(26, 26, 46, 0.95);
+  border-bottom: var(--border-width) solid var(--neon-blue);
+  backdrop-filter: blur(10px);
+  position: relative;
+  z-index: var(--z-ui);
+}
+
+.headerLeft h1 {
+  font-size: 1.5rem;
+  color: var(--neon-blue);
+  margin-bottom: 0.25rem;
+}
+
+.headerLeft p {
+  font-size: 0.875rem;
+  color: var(--muted-text);
+  margin: 0;
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.demoStats {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.statValue {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--neon-blue);
+  text-shadow: 0 0 10px currentColor;
+}
+
+.statLabel {
+  font-size: 0.75rem;
+  color: var(--muted-text);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.headerActions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.demoMain {
+  flex: 1;
+  position: relative;
+  display: flex;
+}
+
+.worldContainer {
+  flex: 1;
+  position: relative;
+}
+
+.worldRenderer {
+  width: 100%;
+  height: calc(100vh - 80px);
+}
+
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: calc(100vh - 80px);
+  gap: 2rem;
+}
+
+.loadingSpinner {
+  width: 60px;
+  height: 60px;
+  border: 3px solid var(--accent-bg);
+  border-top: 3px solid var(--neon-blue);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.loadingContainer p {
+  color: var(--secondary-text);
+  font-size: 1.125rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Station Info Panel */
+.stationPanel {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  width: 350px;
+  background: rgba(26, 26, 46, 0.95);
+  border: var(--border-width) solid var(--neon-purple);
+  border-radius: var(--element-radius);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 0 30px rgba(179, 0, 255, 0.3);
+  z-index: var(--z-overlay);
+  animation: slideInRight 0.3s ease-out;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.panelHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  border-bottom: 1px solid rgba(179, 0, 255, 0.3);
+}
+
+.panelHeader h3 {
+  color: var(--neon-purple);
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  color: var(--muted-text);
+  font-size: 1.25rem;
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 4px;
+  transition: var(--transition-fast);
+}
+
+.closeButton:hover {
+  color: var(--neon-purple);
+  background: rgba(179, 0, 255, 0.1);
+}
+
+.panelContent {
+  padding: 1.5rem;
+}
+
+.panelContent p {
+  color: var(--muted-text);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  margin-bottom: 1.5rem;
+}
+
+.toolsList,
+.questsList {
+  margin-bottom: 1.5rem;
+}
+
+.toolsList h4,
+.questsList h4 {
+  color: var(--secondary-text);
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tool {
+  background: rgba(0, 212, 255, 0.1);
+  color: var(--neon-blue);
+  padding: 0.25rem 0.75rem;
+  border-radius: 1rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  border: 1px solid rgba(0, 212, 255, 0.3);
+}
+
+.quests {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.quest {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  background: rgba(0, 255, 136, 0.05);
+  border-radius: 6px;
+  border: 1px solid rgba(0, 255, 136, 0.2);
+  font-size: 0.875rem;
+  color: var(--secondary-text);
+}
+
+.questIcon {
+  font-size: 1rem;
+}
+
+.panelActions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.panelActions button {
+  flex: 1;
+}
+
+/* Tutorial Overlay */
+.tutorialOverlay {
+  position: absolute;
+  bottom: 2rem;
+  left: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  z-index: var(--z-ui);
+}
+
+.tutorialStep {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(26, 26, 46, 0.9);
+  padding: 1rem;
+  border-radius: var(--element-radius);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  backdrop-filter: blur(10px);
+  max-width: 300px;
+}
+
+.stepNumber {
+  width: 2rem;
+  height: 2rem;
+  background: var(--gradient-primary);
+  color: var(--primary-bg);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.875rem;
+  flex-shrink: 0;
+}
+
+.tutorialStep p {
+  color: var(--secondary-text);
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+/* Welcome Modal */
+.welcomeModal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--z-modal);
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.welcomeContent {
+  background: rgba(26, 26, 46, 0.95);
+  border: var(--border-width) solid var(--neon-blue);
+  border-radius: var(--element-radius);
+  padding: 3rem;
+  max-width: 600px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 0 50px rgba(0, 212, 255, 0.5);
+  animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.welcomeContent h2 {
+  color: var(--neon-blue);
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  font-weight: 900;
+}
+
+.welcomeInstructions {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+  text-align: left;
+}
+
+.instruction {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: rgba(0, 212, 255, 0.05);
+  border-radius: 8px;
+  border: 1px solid rgba(0, 212, 255, 0.2);
+}
+
+.instructionIcon {
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.instruction p {
+  color: var(--secondary-text);
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.instruction strong {
+  color: var(--neon-blue);
+}
+
+.welcomeActions {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+/* Bottom CTA */
+.bottomCTA {
+  background: var(--gradient-primary);
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.ctaContent h3 {
+  color: var(--primary-bg);
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.ctaContent p {
+  color: var(--primary-bg);
+  font-size: 1.125rem;
+  margin-bottom: 2rem;
+  opacity: 0.9;
+}
+
+.ctaButtons {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .demoHeader {
+    padding: 1rem;
+  }
+  
+  .headerRight {
+    gap: 1rem;
+  }
+  
+  .demoStats {
+    gap: 1rem;
+  }
+  
+  .stationPanel {
+    width: 300px;
+    right: 1rem;
+    top: 1rem;
+  }
+  
+  .tutorialOverlay {
+    left: 1rem;
+    bottom: 1rem;
+  }
+}
+
+/* Progress Modal */
+.progressModal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--z-modal);
+}
+
+.progressContent {
+  background: rgba(26, 26, 46, 0.95);
+  border: var(--border-width) solid var(--neon-blue);
+  border-radius: var(--element-radius);
+  padding: 2rem;
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+}
+
+.progressContent h3 {
+  color: var(--neon-blue);
+  margin-bottom: 1rem;
+}
+
+.progressContent p {
+  color: var(--secondary-text);
+  margin-bottom: 1.5rem;
+}
+
+.progressContent button {
+  background: var(--neon-blue);
+  color: var(--primary-bg);
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .demoHeader {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: stretch;
+  }
+
+  .headerRight {
+    justify-content: space-between;
+  }
+
+  .stationPanel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    border: none;
+    z-index: var(--z-modal);
+  }
+
+  .tutorialOverlay {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 1rem;
+    background: rgba(26, 26, 46, 0.95);
+    border-top: var(--border-width) solid var(--neon-blue);
+  }
+
+  .tutorialStep {
+    flex-direction: column;
+    text-align: center;
+    padding: 0.75rem;
+    max-width: none;
+    flex: 1;
+  }
+
+  .tutorialStep p {
+    font-size: 0.75rem;
+  }
+
+  .ctaButtons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .ctaButtons button {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .welcomeContent {
+    padding: 2rem;
+    width: 95%;
+  }
+
+  .welcomeContent h2 {
+    font-size: 2rem;
+  }
+
+  .welcomeInstructions {
+    gap: 1rem;
+  }
+
+  .instruction {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.75rem;
+  }
+
+  .welcomeActions {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .welcomeActions button {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .demoHeader {
+    padding: 0.75rem;
+  }
+  
+  .headerLeft h1 {
+    font-size: 1.25rem;
+  }
+  
+  .headerLeft p {
+    font-size: 0.8125rem;
+  }
+  
+  .demoStats {
+    gap: 0.75rem;
+  }
+  
+  .statValue {
+    font-size: 1rem;
+  }
+  
+  .statLabel {
+    font-size: 0.6875rem;
+  }
+  
+  .headerActions {
+    gap: 0.5rem;
+  }
+  
+  .panelContent {
+    padding: 1rem;
+  }
+  
+  .tutorialStep {
+    padding: 0.5rem;
+  }
+  
+  .stepNumber {
+    width: 1.5rem;
+    height: 1.5rem;
+    font-size: 0.75rem;
+  }
+  
+  .bottomCTA {
+    padding: 2rem 1rem;
+  }
+  
+  .ctaContent h3 {
+    font-size: 1.5rem;
+  }
+  
+  .ctaContent p {
+    font-size: 1rem;
+  }
+}

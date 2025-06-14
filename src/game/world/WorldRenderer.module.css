@@ -1,0 +1,348 @@
+/* WorldRenderer Component Styles */
+
+.worldContainer {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background: radial-gradient(circle at center, var(--secondary-bg) 0%, var(--primary-bg) 100%);
+  overflow: hidden;
+}
+
+.canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+.loadingScreen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  z-index: var(--z-modal);
+}
+
+.loadingSpinner {
+  width: 80px;
+  height: 80px;
+  border: 4px solid var(--accent-bg);
+  border-top: 4px solid var(--neon-blue);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.loadingScreen p {
+  color: var(--secondary-text);
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* UI Overlay */
+.uiOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: var(--z-ui);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 2rem;
+}
+
+.miniMap {
+  background: rgba(26, 26, 46, 0.9);
+  border: var(--border-width) solid var(--neon-blue);
+  border-radius: var(--element-radius);
+  padding: 1.5rem;
+  backdrop-filter: blur(10px);
+  pointer-events: auto;
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+}
+
+.miniMap h4 {
+  color: var(--neon-blue);
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.mapGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.25rem;
+  width: 180px;
+  margin-bottom: 1rem;
+}
+
+.mapStation {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: var(--primary-bg);
+  cursor: pointer;
+  transition: var(--transition-normal);
+  box-shadow: 0 0 8px currentColor;
+  min-height: 30px;
+}
+
+.mapStation:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px currentColor;
+}
+
+.mapStation:nth-child(1) {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.mapStation:nth-child(2) {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.mapStation:nth-child(3) {
+  grid-column: 1;
+  grid-row: 3;
+}
+
+.mapStation:nth-child(4) {
+  grid-column: 3;
+  grid-row: 3;
+}
+
+.mapStation:nth-child(5) {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.mapStation:nth-child(6) {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.mapStation:nth-child(7) {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.mapStation:nth-child(8) {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.mapStation:nth-child(9) {
+  grid-column: 2;
+  grid-row: 3;
+}
+
+.playerIndicator {
+  text-align: center;
+  color: var(--neon-blue);
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.5rem;
+  background: rgba(0, 212, 255, 0.1);
+  border-radius: 4px;
+  border: 1px solid rgba(0, 212, 255, 0.3);
+}
+
+.controls {
+  background: rgba(26, 26, 46, 0.9);
+  border: var(--border-width) solid var(--neon-purple);
+  border-radius: var(--element-radius);
+  padding: 1.5rem;
+  backdrop-filter: blur(10px);
+  pointer-events: auto;
+  box-shadow: 0 0 30px rgba(179, 0, 255, 0.3);
+  max-width: 280px;
+}
+
+.controls h4 {
+  color: var(--neon-purple);
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.controls p {
+  color: var(--muted-text);
+  font-size: 0.875rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.controls p:last-child {
+  margin-bottom: 0;
+}
+
+/* Station Interaction Indicators */
+.stationIndicator {
+  position: absolute;
+  background: var(--gradient-primary);
+  color: var(--primary-bg);
+  padding: 0.5rem 1rem;
+  border-radius: var(--element-radius);
+  font-size: 0.875rem;
+  font-weight: 600;
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+  opacity: 0;
+  transition: var(--transition-normal);
+  box-shadow: 0 4px 20px rgba(0, 212, 255, 0.4);
+}
+
+.stationIndicator.visible {
+  opacity: 1;
+  transform: translate(-50%, -120%);
+}
+
+/* Performance optimizations */
+.worldContainer * {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .uiOverlay {
+    padding: 1.5rem;
+  }
+  
+  .miniMap,
+  .controls {
+    padding: 1rem;
+  }
+  
+  .mapGrid {
+    width: 120px;
+  }
+  
+  .controls {
+    max-width: 200px;
+  }
+  
+  .controls p {
+    font-size: 0.8125rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .uiOverlay {
+    flex-direction: column;
+    align-items: flex-end;
+    padding: 1rem;
+    gap: 1rem;
+  }
+  
+  .miniMap {
+    order: 2;
+  }
+  
+  .controls {
+    order: 1;
+    max-width: 180px;
+  }
+  
+  .mapGrid {
+    width: 100px;
+  }
+  
+  .mapStation {
+    font-size: 0.6875rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .worldContainer {
+    height: 100vh;
+  }
+  
+  .uiOverlay {
+    padding: 0.75rem;
+  }
+  
+  .miniMap,
+  .controls {
+    padding: 0.75rem;
+    font-size: 0.8125rem;
+  }
+  
+  .mapGrid {
+    width: 90px;
+    gap: 0.25rem;
+  }
+  
+  .mapStation {
+    font-size: 0.625rem;
+  }
+  
+  .controls p {
+    font-size: 0.75rem;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .mapStation:hover {
+    transform: none;
+  }
+  
+  .mapStation:active {
+    transform: scale(0.95);
+  }
+}
+
+/* High DPI display optimizations */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .canvas {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+}
+
+/* Dark mode adjustments */
+@media (prefers-color-scheme: dark) {
+  .miniMap,
+  .controls {
+    background: rgba(10, 10, 15, 0.95);
+  }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .loadingSpinner {
+    animation: none;
+  }
+  
+  .mapStation {
+    transition: none;
+  }
+  
+  .stationIndicator {
+    transition: none;
+  }
+}

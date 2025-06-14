@@ -1,0 +1,431 @@
+/* Sign Up Page Styles */
+
+.signupPage {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--z-background);
+}
+
+.signupContainer {
+  position: relative;
+  z-index: var(--z-content);
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.signupCard {
+  background: rgba(26, 26, 46, 0.95);
+  border: var(--border-width) solid var(--neon-blue);
+  border-radius: var(--element-radius);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 0 40px rgba(0, 212, 255, 0.3);
+  overflow: hidden;
+}
+
+.cardHeader {
+  padding: 2rem;
+  text-align: center;
+  border-bottom: 1px solid rgba(0, 212, 255, 0.3);
+}
+
+.cardHeader h1 {
+  font-size: 2.5rem;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5rem;
+}
+
+.cardHeader p {
+  color: var(--muted-text);
+  font-size: 1.125rem;
+  margin-bottom: 2rem;
+}
+
+.progressBar {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.progressStep {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--accent-bg);
+  border: var(--border-width) solid var(--muted-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--muted-text);
+  transition: var(--transition-normal);
+}
+
+.progressStep.active {
+  background: var(--gradient-primary);
+  border-color: var(--neon-blue);
+  color: var(--primary-bg);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+}
+
+.signupForm {
+  padding: 2rem;
+}
+
+.formStep {
+  min-height: 400px;
+}
+
+.formStep h2 {
+  color: var(--neon-blue);
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.formStep p {
+  color: var(--muted-text);
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.formGroup {
+  margin-bottom: 1.5rem;
+}
+
+.formGroup label {
+  display: block;
+  color: var(--secondary-text);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.formGroup input {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  background: var(--secondary-bg);
+  border: var(--border-width) solid var(--accent-bg);
+  border-radius: var(--element-radius);
+  color: var(--secondary-text);
+  font-size: 1rem;
+  transition: var(--transition-normal);
+}
+
+.formGroup input:focus {
+  outline: none;
+  border-color: var(--neon-blue);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.errorMessage {
+  color: var(--neon-pink);
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+/* Role Selection */
+.roleGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.roleCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.5rem 1rem;
+  background: var(--secondary-bg);
+  border: var(--border-width) solid var(--accent-bg);
+  border-radius: var(--element-radius);
+  cursor: pointer;
+  transition: var(--transition-normal);
+  text-align: center;
+}
+
+.roleCard:hover {
+  border-color: var(--neon-blue);
+  background: rgba(0, 212, 255, 0.05);
+  transform: translateY(-2px);
+}
+
+.roleCard.selected {
+  border-color: var(--neon-blue);
+  background: rgba(0, 212, 255, 0.1);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+}
+
+.roleIcon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.roleName {
+  color: var(--secondary-text);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+/* Experience Selection */
+.experienceGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.experienceCard {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--secondary-bg);
+  border: var(--border-width) solid var(--accent-bg);
+  border-radius: var(--element-radius);
+  cursor: pointer;
+  transition: var(--transition-normal);
+}
+
+.experienceCard:hover {
+  border-color: var(--neon-purple);
+  background: rgba(179, 0, 255, 0.05);
+}
+
+.experienceCard.selected {
+  border-color: var(--neon-purple);
+  background: rgba(179, 0, 255, 0.1);
+  box-shadow: 0 0 20px rgba(179, 0, 255, 0.3);
+}
+
+.experienceIcon {
+  font-size: 1.5rem;
+}
+
+.experienceName {
+  color: var(--secondary-text);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+/* Interests Selection */
+.interestsGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.interestTag {
+  padding: 0.5rem 1rem;
+  background: var(--secondary-bg);
+  border: var(--border-width) solid var(--accent-bg);
+  border-radius: 2rem;
+  color: var(--secondary-text);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition-normal);
+  user-select: none;
+}
+
+.interestTag:hover {
+  border-color: var(--neon-green);
+  background: rgba(0, 255, 136, 0.05);
+}
+
+.interestTag.selected {
+  border-color: var(--neon-green);
+  background: rgba(0, 255, 136, 0.1);
+  color: var(--neon-green);
+  box-shadow: 0 0 15px rgba(0, 255, 136, 0.3);
+}
+
+.selectedCount {
+  text-align: center;
+  color: var(--muted-text);
+  font-size: 0.875rem;
+  margin-top: 1rem;
+  padding: 0.5rem;
+  background: rgba(0, 255, 136, 0.05);
+  border-radius: var(--element-radius);
+}
+
+/* Form Actions */
+.formActions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(0, 212, 255, 0.3);
+}
+
+.formActions button {
+  min-width: 120px;
+}
+
+/* Card Footer */
+.cardFooter {
+  padding: 1.5rem 2rem;
+  text-align: center;
+  border-top: 1px solid rgba(0, 212, 255, 0.3);
+  background: rgba(10, 10, 15, 0.5);
+}
+
+.cardFooter p {
+  color: var(--muted-text);
+  font-size: 0.875rem;
+  margin-bottom: 0.5rem;
+}
+
+.cardFooter p:last-child {
+  margin-bottom: 0;
+}
+
+.link {
+  color: var(--neon-blue);
+  text-decoration: none;
+  font-weight: 600;
+  transition: var(--transition-fast);
+}
+
+.link:hover {
+  color: var(--neon-purple);
+  text-shadow: 0 0 10px currentColor;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .signupPage {
+    padding: 1rem;
+  }
+  
+  .signupCard {
+    margin: 1rem 0;
+  }
+  
+  .cardHeader {
+    padding: 1.5rem;
+  }
+  
+  .cardHeader h1 {
+    font-size: 2rem;
+  }
+  
+  .signupForm {
+    padding: 1.5rem;
+  }
+  
+  .formRow {
+    grid-template-columns: 1fr;
+  }
+  
+  .roleGrid {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+  
+  .experienceGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .formActions {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .formActions button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .signupPage {
+    padding: 0.5rem;
+  }
+  
+  .cardHeader {
+    padding: 1rem;
+  }
+  
+  .cardHeader h1 {
+    font-size: 1.75rem;
+  }
+  
+  .cardHeader p {
+    font-size: 1rem;
+  }
+  
+  .progressBar {
+    gap: 0.5rem;
+  }
+  
+  .progressStep {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 0.875rem;
+  }
+  
+  .signupForm {
+    padding: 1rem;
+  }
+  
+  .formStep {
+    min-height: 350px;
+  }
+  
+  .roleGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .roleCard {
+    padding: 1rem 0.5rem;
+  }
+  
+  .roleIcon {
+    font-size: 1.5rem;
+  }
+  
+  .roleName {
+    font-size: 0.75rem;
+  }
+  
+  .experienceCard {
+    padding: 0.75rem;
+  }
+  
+  .experienceIcon {
+    font-size: 1.25rem;
+  }
+  
+  .experienceName {
+    font-size: 0.75rem;
+  }
+  
+  .interestTag {
+    font-size: 0.75rem;
+    padding: 0.375rem 0.75rem;
+  }
+}

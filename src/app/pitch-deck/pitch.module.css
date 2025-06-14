@@ -1,0 +1,814 @@
+/* Pitch Deck Page Styles */
+
+.pitchPage {
+  min-height: 100vh;
+  background: var(--primary-bg);
+  position: relative;
+  overflow: hidden;
+}
+
+.pitchPage.presenting {
+  cursor: none;
+}
+
+.pitchPage.presenting .header,
+.pitchPage.presenting .navigation {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--z-background);
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(26, 26, 46, 0.95);
+  border-bottom: var(--border-width) solid var(--neon-blue);
+  backdrop-filter: blur(10px);
+  z-index: var(--z-ui);
+  transition: var(--transition-normal);
+}
+
+.headerContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+}
+
+.headerContent h1 {
+  color: var(--neon-blue);
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.headerActions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.slideContainer {
+  position: relative;
+  z-index: var(--z-content);
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 2rem 4rem;
+}
+
+.slide {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Title Slide */
+.titleSlide {
+  text-align: center;
+  padding: 2rem;
+}
+
+.logoContainer {
+  margin-bottom: 2rem;
+}
+
+.logo {
+  font-size: 6rem;
+  filter: drop-shadow(0 0 30px var(--neon-blue));
+  animation: logoFloat 3s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.titleSlide h1 {
+  font-size: clamp(3rem, 8vw, 6rem);
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 1rem;
+}
+
+.titleSlide h2 {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  color: var(--primary-text);
+  margin-bottom: 1.5rem;
+}
+
+.titleSlide p {
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  color: var(--muted-text);
+  max-width: 800px;
+  margin: 0 auto 3rem;
+}
+
+.slideStats {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat span {
+  display: block;
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--neon-blue);
+  text-shadow: 0 0 20px currentColor;
+}
+
+.stat label {
+  font-size: 1rem;
+  color: var(--muted-text);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Problem Slide */
+.problemSlide {
+  padding: 2rem;
+}
+
+.problemStats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.problemStat {
+  text-align: center;
+  padding: 2rem;
+  background: rgba(233, 69, 96, 0.1);
+  border: var(--border-width) solid var(--primary-text);
+  border-radius: var(--element-radius);
+}
+
+.statNumber {
+  display: block;
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--primary-text);
+  margin-bottom: 1rem;
+}
+
+.problemStat p {
+  color: var(--secondary-text);
+  font-size: 1.125rem;
+  margin: 0;
+}
+
+.problemList {
+  background: rgba(26, 26, 46, 0.8);
+  padding: 2rem;
+  border-radius: var(--element-radius);
+  border: var(--border-width) solid var(--accent-bg);
+}
+
+.problemList h3 {
+  color: var(--neon-blue);
+  margin-bottom: 1.5rem;
+}
+
+.problemList ul {
+  list-style: none;
+  padding: 0;
+}
+
+.problemList li {
+  color: var(--secondary-text);
+  font-size: 1.125rem;
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  background: rgba(233, 69, 96, 0.05);
+  border-radius: 8px;
+}
+
+/* Solution Slide */
+.solutionSlide {
+  padding: 2rem;
+}
+
+.solutionGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.solutionCard {
+  background: rgba(26, 26, 46, 0.8);
+  padding: 2rem;
+  border-radius: var(--element-radius);
+  border: var(--border-width) solid var(--neon-blue);
+  text-align: center;
+  transition: var(--transition-normal);
+}
+
+.solutionCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+}
+
+.cardIcon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  filter: drop-shadow(0 0 20px var(--neon-blue));
+}
+
+.solutionCard h4 {
+  color: var(--neon-blue);
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.solutionCard p {
+  color: var(--muted-text);
+  margin: 0;
+}
+
+/* Market Slide */
+.marketSlide {
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.marketChart {
+  display: flex;
+  align-items: end;
+  gap: 1rem;
+  height: 400px;
+}
+
+.marketSegment {
+  flex: 1;
+  border-radius: var(--element-radius);
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  align-items: center;
+  padding: 1rem;
+  position: relative;
+}
+
+.marketValue {
+  color: var(--primary-bg);
+  font-size: 1.5rem;
+  font-weight: 900;
+  margin-bottom: 0.5rem;
+}
+
+.marketSegment label {
+  color: var(--primary-bg);
+  font-size: 0.875rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+.marketBreakdown h3 {
+  color: var(--neon-blue);
+  margin-bottom: 1.5rem;
+}
+
+.segments {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.segment {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: rgba(26, 26, 46, 0.8);
+  border-radius: 8px;
+  border: 1px solid var(--accent-bg);
+}
+
+.segment span {
+  color: var(--secondary-text);
+}
+
+.segment strong {
+  color: var(--neon-blue);
+  font-size: 1.25rem;
+}
+
+/* Business Model Slide */
+.businessSlide {
+  padding: 2rem;
+}
+
+.pricingTiers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.tier {
+  background: rgba(26, 26, 46, 0.8);
+  padding: 2rem;
+  border-radius: var(--element-radius);
+  border: var(--border-width) solid var(--accent-bg);
+  text-align: center;
+}
+
+.tier h4 {
+  color: var(--neon-blue);
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.price {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--secondary-text);
+  margin-bottom: 1.5rem;
+}
+
+.price span {
+  font-size: 1rem;
+  color: var(--muted-text);
+}
+
+.tier ul {
+  list-style: none;
+  padding: 0;
+  text-align: left;
+}
+
+.tier li {
+  color: var(--secondary-text);
+  margin-bottom: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.revenueProjection {
+  background: rgba(26, 26, 46, 0.8);
+  padding: 2rem;
+  border-radius: var(--element-radius);
+  border: var(--border-width) solid var(--neon-green);
+}
+
+.revenueProjection h3 {
+  color: var(--neon-green);
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.projectionChart {
+  display: flex;
+  align-items: end;
+  gap: 1rem;
+  height: 200px;
+}
+
+.year {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.year span {
+  color: var(--muted-text);
+  font-size: 0.875rem;
+}
+
+.bar {
+  width: 100%;
+  background: var(--gradient-secondary);
+  border-radius: 4px 4px 0 0;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  padding: 0.5rem;
+  color: var(--primary-bg);
+  font-weight: 700;
+  transition: var(--transition-normal);
+}
+
+.bar:hover {
+  filter: brightness(1.2);
+}
+
+/* Competition Slide */
+.competitionSlide {
+  padding: 2rem;
+}
+
+.comparisonTable {
+  background: rgba(26, 26, 46, 0.8);
+  border-radius: var(--element-radius);
+  overflow: hidden;
+  border: var(--border-width) solid var(--accent-bg);
+}
+
+.tableHeader,
+.tableRow {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+  gap: 1rem;
+  padding: 1rem;
+  align-items: center;
+}
+
+.tableHeader {
+  background: var(--accent-bg);
+  font-weight: 700;
+  color: var(--neon-blue);
+}
+
+.tableRow {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--secondary-text);
+}
+
+.tableRow:last-child {
+  border-bottom: none;
+}
+
+.checkmark {
+  color: var(--neon-green);
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.cross {
+  color: var(--primary-text);
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.partial {
+  color: var(--neon-orange);
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+/* Demo Slide */
+.demoSlide {
+  padding: 2rem;
+  text-align: center;
+}
+
+.demoPreview {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.demoScreen {
+  background: rgba(26, 26, 46, 0.8);
+  padding: 3rem;
+  border-radius: var(--element-radius);
+  border: var(--border-width) solid var(--neon-blue);
+  box-shadow: 0 0 40px rgba(0, 212, 255, 0.3);
+}
+
+.demoContent h3 {
+  color: var(--neon-blue);
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.demoContent p {
+  color: var(--muted-text);
+  font-size: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.demoFeatures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.feature {
+  padding: 1rem;
+  background: rgba(0, 212, 255, 0.1);
+  border-radius: 8px;
+  color: var(--secondary-text);
+  font-weight: 600;
+}
+
+/* Ask Slide */
+.askSlide {
+  padding: 2rem;
+}
+
+.askContent {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.askContent h2 {
+  font-size: 3rem;
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 2rem;
+}
+
+.useOfFunds {
+  background: rgba(26, 26, 46, 0.8);
+  padding: 2rem;
+  border-radius: var(--element-radius);
+  border: var(--border-width) solid var(--neon-pink);
+  margin-bottom: 3rem;
+  text-align: left;
+}
+
+.useOfFunds h3 {
+  color: var(--neon-pink);
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.fundItem {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: rgba(255, 0, 128, 0.05);
+  border-radius: 8px;
+}
+
+.percentage {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--neon-pink);
+  min-width: 4rem;
+}
+
+.fundItem strong {
+  color: var(--secondary-text);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.fundItem p {
+  color: var(--muted-text);
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.contact h3 {
+  color: var(--neon-blue);
+  margin-bottom: 1.5rem;
+}
+
+.contactButtons {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+/* Navigation */
+.navigation {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  z-index: var(--z-ui);
+  transition: var(--transition-normal);
+}
+
+.slideIndicators {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent-bg);
+  border: 1px solid var(--muted-text);
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.indicator.active {
+  background: var(--neon-blue);
+  border-color: var(--neon-blue);
+  box-shadow: 0 0 10px var(--neon-blue);
+}
+
+.navButtons {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(26, 26, 46, 0.9);
+  padding: 0.75rem 1.5rem;
+  border-radius: 2rem;
+  border: 1px solid var(--accent-bg);
+  backdrop-filter: blur(10px);
+}
+
+.slideCounter {
+  color: var(--muted-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.exitPresentation {
+  position: fixed;
+  top: 2rem;
+  right: 2rem;
+  background: rgba(233, 69, 96, 0.9);
+  color: var(--secondary-text);
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--element-radius);
+  cursor: pointer;
+  font-weight: 600;
+  z-index: var(--z-modal);
+  transition: var(--transition-fast);
+}
+
+.exitPresentation:hover {
+  background: var(--primary-text);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .marketSlide {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .marketChart {
+    height: 300px;
+  }
+  
+  .comparisonTable .tableHeader,
+  .comparisonTable .tableRow {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .slideContainer {
+    padding: 5rem 1rem 3rem;
+  }
+  
+  .headerContent {
+    padding: 1rem;
+  }
+  
+  .headerActions {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .problemStats {
+    grid-template-columns: 1fr;
+  }
+  
+  .solutionGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .pricingTiers {
+    grid-template-columns: 1fr;
+  }
+  
+  .projectionChart {
+    height: 150px;
+  }
+  
+  .comparisonTable .tableHeader,
+  .comparisonTable .tableRow {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 0.5rem;
+  }
+  
+  .demoFeatures {
+    grid-template-columns: 1fr;
+  }
+  
+  .contactButtons {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .contactButtons button {
+    width: 100%;
+    max-width: 300px;
+  }
+  
+  .navigation {
+    bottom: 1rem;
+  }
+  
+  .navButtons {
+    padding: 0.5rem 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .slideContainer {
+    padding: 4rem 0.5rem 2rem;
+  }
+  
+  .slide {
+    padding: 1rem;
+  }
+  
+  .titleSlide .logo {
+    font-size: 4rem;
+  }
+  
+  .slideStats {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  
+  .stat span {
+    font-size: 2rem;
+  }
+  
+  .problemStat {
+    padding: 1rem;
+  }
+  
+  .statNumber {
+    font-size: 2rem;
+  }
+  
+  .solutionCard {
+    padding: 1rem;
+  }
+  
+  .cardIcon {
+    font-size: 2rem;
+  }
+  
+  .marketChart {
+    height: 200px;
+  }
+  
+  .tier {
+    padding: 1rem;
+  }
+  
+  .price {
+    font-size: 2rem;
+  }
+  
+  .askContent h2 {
+    font-size: 2rem;
+  }
+  
+  .percentage {
+    font-size: 1.5rem;
+    min-width: 3rem;
+  }
+}
